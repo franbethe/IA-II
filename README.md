@@ -1,52 +1,50 @@
-# Machine Learning Analysis
+# Análisis con aprendizaje automático
 
-**English** · [Español](README.es.md)
+Dos análisis completos con pandas y scikit-learn: segmentación de clientes con aprendizaje no supervisado y diagnóstico médico con clasificadores supervisados. Se pone el foco en el razonamiento detrás de cada decisión (preprocesado, elección de hiperparámetros, evaluación de los modelos) y no solo en el código.
 
-Two end-to-end analyses with pandas and scikit-learn: customer segmentation with unsupervised learning, and medical diagnosis with supervised classifiers. The focus is on the reasoning behind each decision (preprocessing, choice of hyperparameters, model evaluation) rather than on the code alone.
+## 1. Segmentación de clientes (`01_customer_segmentation.ipynb`)
 
-## 1. Customer segmentation (`01_customer_segmentation.ipynb`)
+**Problema.** Encontrar grupos de clientes de un centro comercial a partir de sus ingresos anuales y su puntuación de gasto (200 clientes).
 
-**Problem.** Find groups of customers of a shopping mall from their annual income and spending score (200 customers).
+**Enfoque.**
+- Análisis exploratorio de las variables numéricas y categóricas.
+- Escalado min–max, ya que k-means se basa en distancias y ambas variables deben tener el mismo peso.
+- Número de clusters elegido con tres criterios: el método del codo, el índice silhouette y el índice de Davies–Bouldin.
+- Comparación de k-means con clustering jerárquico aglomerativo (enlace de Ward).
 
-**Approach.**
-- Exploratory analysis of the numerical and categorical variables.
-- Min–max scaling, since k-means is distance-based and both variables must have the same weight.
-- Number of clusters chosen with three criteria: the elbow method, the silhouette index and the Davies–Bouldin index.
-- k-means compared with agglomerative clustering (Ward linkage).
+**Resultados.** Los tres criterios coinciden en $k = 5$, con un silhouette de 0.56. Los dos algoritmos encuentran los mismos cinco perfiles de clientes: un grupo medio, ingresos altos con gasto alto, ingresos altos con gasto bajo, ingresos bajos con gasto alto e ingresos bajos con gasto bajo.
 
-**Results.** All three criteria agree on $k = 5$, with a silhouette of 0.56. Both algorithms find the same five customer profiles: an average group, high income with high spending, high income with low spending, low income with high spending, and low income with low spending.
+![Segmentos de clientes](figures/customer_segments.png)
 
-![Customer segments](figures/customer_segments.png)
+## 2. Diagnóstico de dolor lumbar (`02_back_pain_classification.ipynb`)
 
-## 2. Lower back pain diagnosis (`02_back_pain_classification.ipynb`)
+**Problema.** Clasificar a 310 pacientes como `Abnormal` o `Normal` a partir de 12 medidas biomecánicas de la columna y la pelvis. Las clases están desequilibradas (68 % / 32 %).
 
-**Problem.** Classify 310 patients as `Abnormal` or `Normal` from 12 biomechanical measurements of the spine and pelvis. The classes are imbalanced (68 % / 32 %).
+**Enfoque.**
+- Equilibrio de clases, correlaciones con la variable objetivo y separabilidad por pares de variables.
+- Árbol de decisión (criterio de entropía), con `min_samples_split` ajustado mediante curvas de validación, y análisis de su estructura y de la importancia de las variables.
+- k-NN y perceptrón multicapa sobre datos estandarizados, ajustando de la misma forma el número de vecinos y el coeficiente de regularización $L_2$.
+- Validación cruzada en 10 particiones, con precisión, exhaustividad y F1 promediados por clase, el informe por clase y la matriz de confusión.
 
-**Approach.**
-- Class balance, correlations with the target and pairwise separability.
-- Decision tree (entropy criterion), with `min_samples_split` tuned using validation curves. The tree's structure and feature importances are then analysed.
-- k-NN and a multilayer perceptron on standardized data, with the number of neighbours and the $L_2$ regularization coefficient tuned the same way.
-- 10-fold cross-validation, with macro-averaged precision, recall and F1, the per-class report and the confusion matrix.
+**Resultados** (validación cruzada en 10 particiones):
 
-**Results** (10-fold cross-validation):
-
-| Model | Accuracy | Precision | Recall | F1 |
+| Modelo | Accuracy | Precisión | Exhaustividad | F1 |
 |---|---:|---:|---:|---:|
-| Decision tree (`min_samples_split = 55`) | 0.826 | 0.827 | 0.790 | 0.794 |
+| Árbol de decisión (`min_samples_split = 55`) | 0.826 | 0.827 | 0.790 | 0.794 |
 | k-NN ($k = 21$) | 0.771 | 0.793 | 0.739 | 0.738 |
 | MLP ($\alpha = 1$) | 0.803 | 0.812 | 0.784 | 0.783 |
 
-The decision tree performs best and is also the easiest model to interpret. Most of the signal comes from a single threshold on `degree_spondylolisthesis`: with that question alone, the tree already classifies 77.7 % of the training set correctly. The `Normal` class is the harder one (recall 0.69), because many healthy patients overlap with mild pathological cases.
+El árbol de decisión es el que mejor funciona y, además, el más fácil de interpretar. La mayor parte de la información está en un único umbral sobre `degree_spondylolisthesis`: solo con esa pregunta, el árbol ya clasifica bien el 77.7 % del conjunto de entrenamiento. La clase `Normal` es la más difícil (exhaustividad de 0.69), porque muchos pacientes sanos se solapan con casos patológicos leves.
 
-## Running
+## Ejecución
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook
 ```
 
-The datasets are in `data/`. The notebooks are written in Spanish and are saved with their outputs, so they can be read directly on GitHub.
+Los datos están en `data/`. Los notebooks se guardan con sus resultados, así que se pueden leer directamente en GitHub.
 
-## Context
+## Contexto
 
-Based on coursework for the Artificial Intelligence II course of the Double Degree in Mathematics and Computer Science at Universidad Complutense de Madrid. The datasets are the public *Mall Customers* and *Lower Back Pain Symptoms* datasets.
+Basado en prácticas de la asignatura de Inteligencia Artificial II del Doble Grado en Matemáticas e Ingeniería Informática de la Universidad Complutense de Madrid. Los datos son los conjuntos públicos *Mall Customers* y *Lower Back Pain Symptoms*.
