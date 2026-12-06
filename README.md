@@ -1,5 +1,7 @@
 # Machine Learning Analysis
 
+**English** · [Español](README.es.md)
+
 Two end-to-end analyses with pandas and scikit-learn: customer segmentation with unsupervised learning, and medical diagnosis with supervised classifiers. The focus is on the reasoning behind each decision (preprocessing, choice of hyperparameters, model evaluation) rather than on the code alone.
 
 ## 1. Customer segmentation (`01_customer_segmentation.ipynb`)
