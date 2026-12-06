@@ -47,4 +47,4 @@ The datasets are in `data/`. The notebooks are written in Spanish and are saved 
 
 ## Context
 
-Based on coursework for the Artificial Intelligence course of the Double Degree in Mathematics and Computer Science at Universidad Complutense de Madrid. The datasets are the public *Mall Customers* and *Lower Back Pain Symptoms* datasets.
+Based on coursework for the Artificial Intelligence II course of the Double Degree in Mathematics and Computer Science at Universidad Complutense de Madrid. The datasets are the public *Mall Customers* and *Lower Back Pain Symptoms* datasets.
